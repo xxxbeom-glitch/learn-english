@@ -7,6 +7,9 @@
 
 ## 끝남
 
+- 2026-11-26 | Claude | 자기확언을 앱에 넣음: Podcasts 구역 'I Am' 앨범(색과 글자, 커버 없음), 트랙 '60 Affirmations', R2 판 202611261100. 넣다가 `build_page.py`가 성범 확인 전인 자른 쉐도잉 41화를 끌어와 37개가 R2에 올라갔고, 옛 소리를 다시 만들어 R2를 되돌림(옛 시간표와 같음 확인). 브라우저에서 I Am 재생과 가사 확인 | 끝. 커밋함, 폰 확인은 아직 | `spikes/episode-01/albums.json`, `build_page.py`, `audio/podcast/r4-01.json`, `app/r4-01.webm`, `r2-uploaded.json`, `data-published.json`, 빌드 결과, `docs/superpowers/specs/side-a-podcasts.md`, `side-a-app-delivery.md`, `docs/handoff.md`
+- 2026-11-26 | Claude | 자기확언 본편 60문장 만듦(Han, 15문장씩 4번, 1,090크레딧, 음악 Ambient Meditation 반복, 샘플 C 비율 그대로, 6분 45초) | 끝. 성범 듣기 대기, 앱·R2·커밋 안 함 | `audio/affirmation-main/`(새 폴더, README와 `build_affirmation.py` 포함), `audio/affirmation-samples/README.md`, `docs/handoff.md`
+- 2026-11-26 | Claude | 자기확언 본편 60문장 만들기 시작(Han, 15문장씩 4번, 약 1,040크레딧 성범 동의) | 시작 기록 | `audio/affirmation-main/`
 - 2026-11-14 Claude: 속도 미리듣기 예문을 두 시트 모두 "I think it's going to rain today."로 통일. 크롬 확인, APK 설치. 커밋 안 함. 고친 파일: `spikes/episode-01/app/template.html`, 빌드 결과, `side-a/www/`, `docs/superpowers/specs/side-a-app-screens.md`.
 - 2026-11-14 Claude: 속도 슬라이더를 움직일 때마다 약 3초 미리듣기. 크롬 확인, APK 설치. 커밋 안 함. 고친 파일: `spikes/episode-01/app/template.html`, 빌드 결과, `side-a/www/`, `docs/superpowers/specs/side-a-app-screens.md`.
 - 2026-11-14 Claude: 음성 속도 표시에서 × 뺌(1.0처럼 숫자만). APK 설치. 커밋 안 함. 고친 파일: `spikes/episode-01/app/template.html`, 빌드 결과, `side-a/www/`, `docs/superpowers/specs/side-a-app-screens.md`.

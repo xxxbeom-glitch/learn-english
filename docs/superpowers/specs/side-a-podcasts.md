@@ -60,6 +60,14 @@
 - 대본 `content/podcasts/album-03-part-1.md`~`part-5.md`. 앱에서는 쇼 이름 Seoul, Actually, 소개 "Maddie's solo trip to Seoul, no cap", 표지 `app/cover-seoul.webp`(바탕 #8f8c7a). 홈 카드는 'Seoul, Actually / 11 min'. 트랙에는 EP 번호를 그대로 붙인다(Day One~Day Five). 앱 안 이름(course)은 `매디의 서울 여행`.
 - 남은 것: 대본의 `[softly]` 네 줄(1부 19, 3부 16, 5부 1과 14)을 다시 만들지는 성범이 정한다.
 
+## 4-1. I Am (자기확언, 2026-11-26 앱에 넣음)
+
+- 한국어 자기확언 60문장 한 트랙 `60 Affirmations`(한국어 제목 '자기확언 60문장'). 영어 공부용이 아니라 성범이 아침에 듣는 용도. 대본은 성범이 준 글자 그대로.
+- 목소리 일레븐랩스 Han(`AdcQV41LYGWog0GhBtnU`, eleven_v4, `[calm]`), 음악 마켓플레이스 'Ambient Meditation'(Aman Upputuri, 산 곡)을 반복해서 깖. 목소리 +4.8dB, 음악 -13dB, 문장 사이 약 4.6초, 6분 45초. 1,090크레딧. 만든 법은 `audio/affirmation-main/README.md`.
+- 앱: `albums.json`의 podcast 앨범 `name` '자기확언', `en` 'I Am', `mark` 'I AM', 소개 'Sixty lines to start your day', 색 `#2b2a4c`, 커버 없음(성범 결정: 일단 색과 글자, 커버는 나중에). Podcasts 구역의 Seoul, Actually 뒤.
+- 파일: 시간표 `spikes/episode-01/audio/podcast/r4-01.json`(문장마다 시작과 끝, 뜻 줄 없음), 소리 `app/r4-01.webm`. 음악이 있어 다른 트랙(Opus 24kbps 모노)과 달리 Opus 48kbps 스테레오. `build_page.py`의 앨범 짝 `r4`.
+- R2 판 202611261100. APK 다시 설치는 필요 없음(앱을 다시 켜면 보임).
+
 ## 4. Behind the Brand (가칭, 2026-11-10 기획, 보류)
 
 - 새 카테고리. 한 화에 브랜드 하나의 재미있는 역사와 자기계발 이야기를 10~15분 한 트랙으로 푼다(구간을 나누지 않는다).

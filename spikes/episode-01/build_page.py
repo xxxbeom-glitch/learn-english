@@ -151,7 +151,9 @@ def main():
     # 앨범 번호(r1, r2 ...)마다 이름과 출연자. 새 앨범은 기존 앨범 뒤에 붙어서 앞 트랙의 자리 번호를 밀지 않는다.
     # 2026-11-10 r1, r2는 4부작을 한 트랙(rN-01)으로 합쳐 The Replay 채널 하나에 넣었다(merge_replay.py)
     albums = {"r1": ("더 리플레이", ["마이크", "데이나"]), "r2": ("더 리플레이", ["마이크", "타샤"]),
-              "r3": ("매디의 서울 여행", ["매디"])}
+              "r3": ("매디의 서울 여행", ["매디"]),
+              # 2026-11-26 자기확언(한국어, Han 목소리 + 음악). 시간표는 audio/affirmation-main/에서 만든 r4-01.json
+              "r4": ("자기확언", ["Han"])}
     for src in sorted((HERE / "audio" / "podcast").glob("r*-*.json")):
         p = json.loads(src.read_text(encoding="utf-8"))
         al, n = src.stem.split("-")

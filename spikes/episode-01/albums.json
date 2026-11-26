@@ -225,6 +225,17 @@
       ]
     },
     {
+      "kind": "podcast",
+      "name": "자기확언",
+      "en": "I Am",
+      "mark": "I AM",
+      "about": "Sixty lines to start your day",
+      "color": "#2b2a4c",
+      "tracks": [
+        { "title": "60 Affirmations", "ko": "자기확언 60문장" }
+      ]
+    },
+    {
       "kind": "shadow",
       "name": "스몰토크",
       "en": "Small Talk",
