@@ -234,8 +234,8 @@
       "color": "#111111",
       "cover": "win",
       "tracks": [
-        { "title": "60 Affirmations", "ko": "자기확언 60문장" },
-        { "title": "60 Affirmations (English)", "ko": "자기확언 60문장 (영어)" }
+        { "title": "60 Affirmations (KR)", "ko": "자기확언 60문장" },
+        { "title": "60 Affirmations (EN)", "ko": "자기확언 60문장 (영어)" }
       ]
     },
     {
@@ -244,8 +244,11 @@
       "en": "Pray",
       "mark": "PRAY",
       "about": "Daily prayers",
-      "color": "#1F2A36",
-      "tracks": []
+      "color": "#2F2F2F",
+      "cover": "pray",
+      "tracks": [
+        { "title": "Daily Prayer (KR)", "ko": "매일 기도문" }
+      ]
     },
     {
       "kind": "shadow",

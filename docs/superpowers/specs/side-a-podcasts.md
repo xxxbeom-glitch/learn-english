@@ -69,7 +69,14 @@
 - R2 판 202611261100. APK 다시 설치는 필요 없음(앱을 다시 켜면 보임).
 - 2026-11-26 영어판(성범 결정): EP1은 한국어 소리에 가사 아래 줄로 영어, EP2 `60 Affirmations (English)`(한국어 제목 '자기확언 60문장 (영어)')는 영어 소리에 가사 위 영어, 아래 한국어. 영어 대본은 `content/affirmations/winners-mindset-en.md`(성범 검수 끝). 힘주는 14문장에 fucking, shit, hell 강조, 8문장에 슬랭, 48번은 영어만 ChatGPT, 문장 시작은 I'm, I, My 등이 섞인 채로 둠.
 - EP2 목소리 일레븐랩스 Gabriel(`WcvVTpCDvuQYSJJ4Ds9s`, eleven_v4, `[calm]`, 샘플 Marcus, Gabriel, JJ 중 성범 선택). 음악과 비율은 EP1과 같음, 6분 14초, 1,950크레딧. 만든 법은 `audio/affirmation-main/build_affirmation_en.py`(문장 안 쉼을 손으로 골라 뺌). 시간표 `r4-02.json`, 소리 `app/r4-02.webm`, `build_page.py`에서 r4-02만 출연자 Gabriel. R2 판 202611261149.
-- 같은 날 성범 요청으로 홈 맨 위에 새 구역 `Untitled`(albums.json 종류 `mine`)를 만들어 Winner's Mindset을 Podcasts에서 옮기고, 같은 구역에 매일 들을 기도문 앨범 `Pray`(name '기도문', 소개 'Daily prayers', mark 'PRAY', 색 `#1F2A36`, 트랙 없음이라 Coming soon)를 더함. 종류 `mine`은 화면에서 팟캐스트처럼 동작(EP 번호, 한국어 뜻 줄). R2 판 202611261151. 구역 이름과 기도문 내용은 아직 정하지 않음.
+- 같은 날 성범 요청으로 홈 맨 위에 새 구역 `Untitled`(albums.json 종류 `mine`)를 만들어 Winner's Mindset을 Podcasts에서 옮기고, 같은 구역에 매일 들을 기도문 앨범 `Pray`(name '기도문', 소개 'Daily prayers', mark 'PRAY', 색 `#1F2A36`, 트랙 없음이라 Coming soon)를 더함. 종류 `mine`은 화면에서 팟캐스트처럼 동작(EP 번호, 한국어 뜻 줄). R2 판 202611261151. 구역 이름은 아직 정하지 않음.
+- 트랙 제목에 언어 표시(2026-11-26 성범 요청): '60 Affirmations (KR)', '60 Affirmations (EN)'. R2 판 202611261306.
+
+## 4-2. Pray (기도문, 2026-11-26 앱에 넣음)
+
+- 성범이 매일 들을 기도문. 글은 성범이 준 그대로(`content/prayers/pray-01.md`), 한국어만(영어 계획 없음, 성범).
+- 목소리 Han `[calm]`(1분 10초). 배경 음악은 성범이 직접 만든 피아노 곡(`audio/pray-main/music/sad_piano_song_sound_track_for_movies_drama_scene_nostalgia.mp3`, 30초)을 3초씩 겹쳐 세 번 이어 붙임. 음악은 3초 먼저, 끝 4초 동안 줄임, 목소리 +4.8dB. 피아노 원곡이 자기확언 음악보다 약 9.5dB 작아 -3.5dB로 맞춤. 결과 `audio/pray-main/pray-01-han-piano.mp3`(1분 17초).
+- 앱: 트랙 'Daily Prayer (KR)'(r5-01, 뜻 줄 없음, 줄 20개), 커버 `cover-pray`(Figma '04 에셋'의 cover_기도문을 2배 720px로), 앨범 색 `#2F2F2F`(커버 바탕). R2 판 202611261306.
 
 ## 4. Behind the Brand (가칭, 2026-11-10 기획, 보류)
 

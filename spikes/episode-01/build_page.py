@@ -153,7 +153,9 @@ def main():
     albums = {"r1": ("더 리플레이", ["마이크", "데이나"]), "r2": ("더 리플레이", ["마이크", "타샤"]),
               "r3": ("매디의 서울 여행", ["매디"]),
               # 2026-11-26 자기확언(한국어, Han 목소리 + 음악). 시간표는 audio/affirmation-main/에서 만든 r4-01.json
-              "r4": ("자기확언", ["Han"])}
+              "r4": ("자기확언", ["Han"]),
+              # 2026-11-26 기도문(한국어, Han 목소리 + 피아노). 시간표는 audio/pray-main/에서 만든 r5-01.json
+              "r5": ("기도문", ["Han"])}
     for src in sorted((HERE / "audio" / "podcast").glob("r*-*.json")):
         p = json.loads(src.read_text(encoding="utf-8"))
         al, n = src.stem.split("-")

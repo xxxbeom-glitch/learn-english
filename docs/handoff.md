@@ -6,6 +6,7 @@
 
 
 ## 끝남
+- 2026-11-26 Claude: Pray 1화 기도문 음성(Han `[calm]`, 1분 10초, 546크레딧) 만듦. 글은 `content/prayers/pray-01.md`(성범 글 그대로, 한국어만, 영어 계획 없음), 소리 `audio/pray-main/raw/pray-01-han.mp3`. 음악은 성범이 만든 피아노 곡으로 섞어(`pray-01-han-piano.mp3`) Pray 1화 'Daily Prayer (KR)'로 앱에 넣음. Figma cover_기도문을 `cover-pray.webp`로, 확언 트랙 제목에 (KR), (EN). 확언 1화 자막 글꼴(아래 영어 줄 Outfit) 고침(template.html, APK는 안 깜). R2 판 202611261306, 브라우저 확인. 커밋 안 함. 고친 파일: `albums.json`, `build_page.py`, `app/template.html`, `app/cover-pray.webp`, `data-published.json`, `r2-uploaded.json`, 두 설계 문서.
 - 2026-11-26 Claude: 자기확언 EP2 영어(Gabriel `WcvVTpCDvuQYSJJ4Ds9s`, 60문장, 1,950크레딧, 샘플 3개 387크레딧) 만들어 앱에 넣음. EP1 가사에 영어 줄. 홈 맨 위 Untitled 구역(종류 mine)으로 Winner's Mindset 옮기고 빈 앨범 Pray(기도문) 더함. R2 판 202611261151. 고친 파일: albums.json, build_page.py, audio/podcast/r4-01.json, r4-02.json, app/r4-02.webm, audio/affirmation-main/build_affirmation_en.py, side-a-podcasts.md, side-a-app-screens.md. 커밋함, 폰 확인 전.
 
 - 2026-11-26 | Claude | Winner's Mindset 영어 대본 초안 60문장(EP1 한국어 가사 아래 줄 + EP2 영어 소리용, 성범 결정: EP1 한국어, EP2 영어, 가사 위아래만 바뀜) | 끝. 성범 검수 끝("이대로 좋아"), 성범 요청으로 강조 욕 14문장, 슬랭 8문장 더함, 앱·음성 안 함, 커밋 안 함 | `content/affirmations/winners-mindset-en.md`(새 파일), `docs/handoff.md`

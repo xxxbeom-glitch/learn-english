@@ -248,7 +248,7 @@ UI 아이콘은 Lucide만 쓴다. 새 화면은 Taste Skill로 만들고, 완성
 
 ## 8. 디자인 시스템 (Figma 글자 스타일·색 변수와 맞춤)
 
-- **글꼴:** 한글과 영어 모두 Pretendard. 가사 화면의 영어 줄만 Outfit Bold(라틴 글자 파일 `app/Outfit-Bold.woff2`를 앱과 같이 올림, 같은 줄 한글은 Pretendard, 자간 -0.01em. 2026-11-10).
+- **글꼴:** 한글과 영어 모두 Pretendard. 가사 화면의 영어 줄만 Outfit Bold(라틴 글자 파일 `app/Outfit-Bold.woff2`를 앱과 같이 올림, 같은 줄 한글은 Pretendard, 자간 -0.01em. 2026-11-10). 글꼴은 줄의 자리가 아니라 글자 언어로 정한다: 자기확언 1화처럼 위 줄이 한글이고 아래 줄이 영어인 화는 위 줄을 Pretendard, 아래 영어 줄을 Outfit으로(2026-11-26 성범 확인, 앱 코드라 폰은 APK를 다시 깔아야 반영).
 - **글자:** Display 20 Bold 125%(앨범 제목, 인사말) · Title 18 Bold 130%(섹션 제목, 시트 제목) · Head 14 SemiBold 135%(카드 이름, 목록·설정 줄 이름) · Body 14 Regular 140%(곡 이름, 설정 값) · Sub 12 Regular 140%(보조 정보, 곡 길이) · Caption 11 SemiBold 135%(재생 위치 시간) · Lyric 18 Bold 150%(가사, 문단 사이 16). 표에 없는 크기(13, 16, 10 등)는 쓰지 않는다. 앱의 작은 글(--t-cap)은 500인데 Figma는 600이라, 앱을 고칠 때 600으로 맞춘다.
 - **색:** bg/base #121212, bg/bar #181818(하단 탭, `var(--bar)`, 2026-11-13), bg/raise #1d1d1d, bg/sheet #242424, text/ink #fff, text/muted #a7a7a7, text/faint #6a6a6a, accent/hi #1ed760(앨범 재생 버튼, 지금 트랙, 켜짐 스위치, 선택 표시. 앨범마다 바꾸지 않음), text/danger #ff453a. 흐린 흰색은 변수 없이 투명도로: 가사 38%, 시간 70%, 앨범 이름 60%, 손잡이 30~35%, 재생 막대 바탕 25%, 구분선 8%. 2026-11-10부터 Figma에는 투명도를 값에 담은 변수 `white/80·70·60·35·30·25·20`과 `bg/dim`(검정 60%)을 둔다(칠의 투명도가 아니라 변수 값의 투명도라 무시되지 않는다).
 - **Figma 변수 (2026-11-10 정리):** 'Side A · 색' 모음(옛 이름 '이야기 영어')의 색마다 앱 CSS 이름을 코드 이름으로 붙였다(`var(--bg)` 등). 앨범 색 album/초급·심화·고급은 앱 값(#031253, #0224d1, #06411b)에 맞췄고, Small Talk #a50110, 단어 #1d5c63, Seoul, Actually #8f8c7a를 더했다. 'Side A · 크기' 모음에는 space 2~32, radius(xs 2, sm 6, md 8, lg 12, switch 13, sheet 24, full), size(아이콘 22·18, 누르는 칸 44, 재생 버튼 56·66, 작은 커버 52, 카드 136)가 있다.

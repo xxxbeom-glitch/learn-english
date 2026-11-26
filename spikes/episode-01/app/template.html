@@ -432,6 +432,10 @@ body.in-pip .pip { display: block }
 .pip .ln .ko { font: 400 4.2vw/1.4 var(--sans); margin-top: 1.5vw }
 body.lyr-ko .pip .ln .ko { font: 700 var(--lyr)/1.3 var(--sans); margin-top: 0 }
 .pip .ln + .ln { margin-top: 5vw }
+/* 글꼴은 글자 언어를 따른다: 영어 줄은 Outfit, 한글 줄은 Pretendard. 자기확언 1화처럼 위 줄이 한글, 아래 줄이 영어인 화에서
+   위 줄의 AI 같은 영어 글자가 Outfit으로, 아래 영어 줄이 Pretendard로 나오던 것을 고침(2026-11-26 성범 확인) */
+.ln .en.hn, .pip .ln .en.hn { font-family: var(--sans); letter-spacing: normal }
+.ln .ko.lt, .pip .ln .ko.lt, body.lyr-ko .ln .ko.lt, body.lyr-ko .pip .ln .ko.lt { font-family: "Outfit", var(--sans); letter-spacing: -.01em }
 .pip-line { position: absolute; left: 0; right: 0; bottom: 0; height: 1.2vw; background: rgb(255 255 255 / .2) }
 .pip-line i { display: block; height: 100%; width: 0; background: #fff }
 </style>
@@ -987,7 +991,8 @@ function lineHtml(l, i) {
      매디 혼자 말하는 Seoul, Actually에는 달지 않는다. 2026-11-10 성범 요청 */
   else if (albumOf(E.course).pod && (E.cast || []).length > 1 && l.speaker) t = `<span class="who">${esc(l.speaker)}:</span> ${t}`;
   const who = (t.match(/^<span class="who">[^<]*<\/span> /) || [''])[0];
-  return wrap(l.kind, `<span class="en">${t}</span>${l.meaning ? `<span class="ko">${who}${esc(l.meaning)}</span>` : ''}`, ` data-s="${l.section}"`);
+  const hn = /[가-힣]/.test(l.text) ? ' hn' : '', lt = hn && l.meaning && !/[가-힣]/.test(l.meaning) ? ' lt' : '';
+  return wrap(l.kind, `<span class="en${hn}">${t}</span>${l.meaning ? `<span class="ko${lt}">${who}${esc(l.meaning)}</span>` : ''}`, ` data-s="${l.section}"`);
 }
 function renderScript() {
   cmBuild();
