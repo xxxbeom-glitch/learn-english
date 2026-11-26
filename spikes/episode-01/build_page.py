@@ -158,6 +158,8 @@ def main():
         p = json.loads(src.read_text(encoding="utf-8"))
         al, n = src.stem.split("-")
         course, cast = albums[al]
+        # 2026-11-26 자기확언 2화는 영어(Gabriel 목소리). 시간표는 audio/affirmation-main/build_affirmation_en.py로 만든 r4-02.json
+        cast = {"r4-02": ["Gabriel"]}.get(src.stem, cast)
         # 화 번호는 앨범(course) 안에서 차례로 센다. 합친 The Replay는 r1-01이 1화, r2-01이 2화다
         pods_e.append({"n": sum(e["course"] == course for e in pods_e) + 1, "title": p["title"], "keys": [], "again": [], "notes": [], "sections": [],
                        "kolines": [], "cast": cast, "course": course})

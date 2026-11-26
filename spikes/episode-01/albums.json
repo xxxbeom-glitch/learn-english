@@ -1,5 +1,6 @@
 {
   "shelves": [
+    { "title": "Untitled", "kind": "mine" },
     { "title": "Basic Expressions", "kind": "course" },
     { "title": "Podcasts", "kind": "podcast" },
     { "title": "Shadowing", "kind": "shadow" },
@@ -225,15 +226,26 @@
       ]
     },
     {
-      "kind": "podcast",
+      "kind": "mine",
       "name": "자기확언",
-      "en": "I Am",
-      "mark": "I AM",
-      "about": "Sixty lines to start your day",
-      "color": "#2b2a4c",
+      "en": "Winner's Mindset",
+      "mark": "WIN",
+      "about": "60 affirmations for winning at life",
+      "color": "#111111",
+      "cover": "win",
       "tracks": [
-        { "title": "60 Affirmations", "ko": "자기확언 60문장" }
+        { "title": "60 Affirmations", "ko": "자기확언 60문장" },
+        { "title": "60 Affirmations (English)", "ko": "자기확언 60문장 (영어)" }
       ]
+    },
+    {
+      "kind": "mine",
+      "name": "기도문",
+      "en": "Pray",
+      "mark": "PRAY",
+      "about": "Daily prayers",
+      "color": "#1F2A36",
+      "tracks": []
     },
     {
       "kind": "shadow",

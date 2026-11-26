@@ -60,13 +60,16 @@
 - 대본 `content/podcasts/album-03-part-1.md`~`part-5.md`. 앱에서는 쇼 이름 Seoul, Actually, 소개 "Maddie's solo trip to Seoul, no cap", 표지 `app/cover-seoul.webp`(바탕 #8f8c7a). 홈 카드는 'Seoul, Actually / 11 min'. 트랙에는 EP 번호를 그대로 붙인다(Day One~Day Five). 앱 안 이름(course)은 `매디의 서울 여행`.
 - 남은 것: 대본의 `[softly]` 네 줄(1부 19, 3부 16, 5부 1과 14)을 다시 만들지는 성범이 정한다.
 
-## 4-1. I Am (자기확언, 2026-11-26 앱에 넣음)
+## 4-1. Winner's Mindset (자기확언, 2026-11-26 앱에 넣음)
 
 - 한국어 자기확언 60문장 한 트랙 `60 Affirmations`(한국어 제목 '자기확언 60문장'). 영어 공부용이 아니라 성범이 아침에 듣는 용도. 대본은 성범이 준 글자 그대로.
 - 목소리 일레븐랩스 Han(`AdcQV41LYGWog0GhBtnU`, eleven_v4, `[calm]`), 음악 마켓플레이스 'Ambient Meditation'(Aman Upputuri, 산 곡)을 반복해서 깖. 목소리 +4.8dB, 음악 -13dB, 문장 사이 약 4.6초, 6분 45초. 1,090크레딧. 만든 법은 `audio/affirmation-main/README.md`.
-- 앱: `albums.json`의 podcast 앨범 `name` '자기확언', `en` 'I Am', `mark` 'I AM', 소개 'Sixty lines to start your day', 색 `#2b2a4c`, 커버 없음(성범 결정: 일단 색과 글자, 커버는 나중에). Podcasts 구역의 Seoul, Actually 뒤.
+- 앱: `albums.json`의 podcast 앨범 `name` '자기확언'(기록 이름표라 바꾸지 않는다), `en` "Winner's Mindset", 소개 '60 affirmations for winning at life', `mark` 'WIN', 색 `#111111`, 커버 `cover-win`(Figma '04 에셋'의 cover_자기확언을 2배 720px로). 처음 이름은 'I Am'이었고 같은 날 성범 요청으로 바꿈(R2 판 202611261130). Podcasts 구역의 Seoul, Actually 뒤(같은 날 Untitled 구역으로 옮김, 아래).
 - 파일: 시간표 `spikes/episode-01/audio/podcast/r4-01.json`(문장마다 시작과 끝, 뜻 줄 없음), 소리 `app/r4-01.webm`. 음악이 있어 다른 트랙(Opus 24kbps 모노)과 달리 Opus 48kbps 스테레오. `build_page.py`의 앨범 짝 `r4`.
 - R2 판 202611261100. APK 다시 설치는 필요 없음(앱을 다시 켜면 보임).
+- 2026-11-26 영어판(성범 결정): EP1은 한국어 소리에 가사 아래 줄로 영어, EP2 `60 Affirmations (English)`(한국어 제목 '자기확언 60문장 (영어)')는 영어 소리에 가사 위 영어, 아래 한국어. 영어 대본은 `content/affirmations/winners-mindset-en.md`(성범 검수 끝). 힘주는 14문장에 fucking, shit, hell 강조, 8문장에 슬랭, 48번은 영어만 ChatGPT, 문장 시작은 I'm, I, My 등이 섞인 채로 둠.
+- EP2 목소리 일레븐랩스 Gabriel(`WcvVTpCDvuQYSJJ4Ds9s`, eleven_v4, `[calm]`, 샘플 Marcus, Gabriel, JJ 중 성범 선택). 음악과 비율은 EP1과 같음, 6분 14초, 1,950크레딧. 만든 법은 `audio/affirmation-main/build_affirmation_en.py`(문장 안 쉼을 손으로 골라 뺌). 시간표 `r4-02.json`, 소리 `app/r4-02.webm`, `build_page.py`에서 r4-02만 출연자 Gabriel. R2 판 202611261149.
+- 같은 날 성범 요청으로 홈 맨 위에 새 구역 `Untitled`(albums.json 종류 `mine`)를 만들어 Winner's Mindset을 Podcasts에서 옮기고, 같은 구역에 매일 들을 기도문 앨범 `Pray`(name '기도문', 소개 'Daily prayers', mark 'PRAY', 색 `#1F2A36`, 트랙 없음이라 Coming soon)를 더함. 종류 `mine`은 화면에서 팟캐스트처럼 동작(EP 번호, 한국어 뜻 줄). R2 판 202611261151. 구역 이름과 기도문 내용은 아직 정하지 않음.
 
 ## 4. Behind the Brand (가칭, 2026-11-10 기획, 보류)
 

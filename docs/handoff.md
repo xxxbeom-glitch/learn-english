@@ -6,10 +6,18 @@
 
 
 ## 끝남
+- 2026-11-26 Claude: 자기확언 EP2 영어(Gabriel `WcvVTpCDvuQYSJJ4Ds9s`, 60문장, 1,950크레딧, 샘플 3개 387크레딧) 만들어 앱에 넣음. EP1 가사에 영어 줄. 홈 맨 위 Untitled 구역(종류 mine)으로 Winner's Mindset 옮기고 빈 앨범 Pray(기도문) 더함. R2 판 202611261151. 고친 파일: albums.json, build_page.py, audio/podcast/r4-01.json, r4-02.json, app/r4-02.webm, audio/affirmation-main/build_affirmation_en.py, side-a-podcasts.md, side-a-app-screens.md. 커밋함, 폰 확인 전.
 
+- 2026-11-26 | Claude | Winner's Mindset 영어 대본 초안 60문장(EP1 한국어 가사 아래 줄 + EP2 영어 소리용, 성범 결정: EP1 한국어, EP2 영어, 가사 위아래만 바뀜) | 끝. 성범 검수 끝("이대로 좋아"), 성범 요청으로 강조 욕 14문장, 슬랭 8문장 더함, 앱·음성 안 함, 커밋 안 함 | `content/affirmations/winners-mindset-en.md`(새 파일), `docs/handoff.md`
+- 2026-11-26 | Claude | 자기확언 앨범 이름을 Winner's Mindset으로, 소개 '60 affirmations for winning at life', Figma cover_자기확언을 커버로(`cover-win.webp`). `build_page.py` 없이 `fill_template.py` → `build_pwa.py` → `publish_data.py`, R2 판 202611261130, 브라우저 확인 | 끝. 커밋 안 함 | `spikes/episode-01/albums.json`, `app/cover-win.webp`, `data-published.json`, `docs/superpowers/specs/side-a-podcasts.md`, `docs/handoff.md`
 - 2026-11-26 | Claude | 자기확언을 앱에 넣음: Podcasts 구역 'I Am' 앨범(색과 글자, 커버 없음), 트랙 '60 Affirmations', R2 판 202611261100. 넣다가 `build_page.py`가 성범 확인 전인 자른 쉐도잉 41화를 끌어와 37개가 R2에 올라갔고, 옛 소리를 다시 만들어 R2를 되돌림(옛 시간표와 같음 확인). 브라우저에서 I Am 재생과 가사 확인 | 끝. 커밋함, 폰 확인은 아직 | `spikes/episode-01/albums.json`, `build_page.py`, `audio/podcast/r4-01.json`, `app/r4-01.webm`, `r2-uploaded.json`, `data-published.json`, 빌드 결과, `docs/superpowers/specs/side-a-podcasts.md`, `side-a-app-delivery.md`, `docs/handoff.md`
 - 2026-11-26 | Claude | 자기확언 본편 60문장 만듦(Han, 15문장씩 4번, 1,090크레딧, 음악 Ambient Meditation 반복, 샘플 C 비율 그대로, 6분 45초) | 끝. 성범 듣기 대기, 앱·R2·커밋 안 함 | `audio/affirmation-main/`(새 폴더, README와 `build_affirmation.py` 포함), `audio/affirmation-samples/README.md`, `docs/handoff.md`
 - 2026-11-26 | Claude | 자기확언 본편 60문장 만들기 시작(Han, 15문장씩 4번, 약 1,040크레딧 성범 동의) | 시작 기록 | `audio/affirmation-main/`
+
+- 2026-11-26 | Claude | 자기확언 음악 'Ambient Meditation'(Aman Upputuri)을 크롬에서 소셜 미디어 라이선스로 삼(8,250크레딧), Han 목소리 밑에 깐 샘플 만듦 | 끝. 성범 듣기 대기, 본편·R2·앱·커밋 안 함 | `spikes/episode-01/audio/downloads/Ambient_Meditation-Aman_Upputuri-Elevenlabs.mp3`, `audio/affirmation-samples/music/`, `audio/affirmation-samples/sample-C-han-with-music.mp3`, `audio/affirmation-samples/README.md`, `docs/handoff.md`
+- 2026-11-26 | Claude | 자기확언 음악은 마켓플레이스 'Ambient Meditation'(Aman Upputuri, 1분)으로 성범이 정함 | 끝. 아직 안 삼(8,250크레딧, 브라우저 계정 잔액 456) | `audio/affirmation-samples/README.md`, `docs/handoff.md`
+- 2026-11-26 | Claude | 자기확언 목소리는 C Han(`AdcQV41LYGWog0GhBtnU`)으로 성범이 정함 | 끝. 음악은 아직 안 정함(마켓플레이스 미리듣기 뒤 한 곡만 사기) | `audio/affirmation-samples/README.md`, `docs/handoff.md`
+- 2026-11-26 | Claude | 자기확언 팟캐스트 목소리 샘플 4개(Rei, Minho, Han, Shin-a, 문장 3개, 236크레딧). 음악은 마켓플레이스 후보 4곡만 골라 둠(곡마다 8,250크레딧, 브라우저 계정 잔액 456이라 못 삼, 성범 결정으로 목소리 먼저) | 끝. 성범 선택 대기, R2·앱·커밋 안 함 | `audio/affirmation-samples/`(새 폴더, README 포함), `docs/handoff.md`
 - 2026-11-14 Claude: 속도 미리듣기 예문을 두 시트 모두 "I think it's going to rain today."로 통일. 크롬 확인, APK 설치. 커밋 안 함. 고친 파일: `spikes/episode-01/app/template.html`, 빌드 결과, `side-a/www/`, `docs/superpowers/specs/side-a-app-screens.md`.
 - 2026-11-14 Claude: 속도 슬라이더를 움직일 때마다 약 3초 미리듣기. 크롬 확인, APK 설치. 커밋 안 함. 고친 파일: `spikes/episode-01/app/template.html`, 빌드 결과, `side-a/www/`, `docs/superpowers/specs/side-a-app-screens.md`.
 - 2026-11-14 Claude: 음성 속도 표시에서 × 뺌(1.0처럼 숫자만). APK 설치. 커밋 안 함. 고친 파일: `spikes/episode-01/app/template.html`, 빌드 결과, `side-a/www/`, `docs/superpowers/specs/side-a-app-screens.md`.
