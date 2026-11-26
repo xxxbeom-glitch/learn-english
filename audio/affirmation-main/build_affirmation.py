@@ -1,4 +1,4 @@
-import subprocess, re, sys, numpy as np, wave
+import subprocess, re, sys, json, numpy as np, wave
 from pathlib import Path
 
 ROOT = Path(r"D:\project\learn-english\audio")
@@ -11,6 +11,11 @@ GAP = 4.0      # 문장 사이 넣는 무음(원래 쉼 약 0.6초 + 4초 = 약 
 EDGE = 0.3     # 묶음 첫/끝 문장 앞뒤에 남길 쉼
 LEAD, TAIL = 1.0, 2.0   # 샘플과 같음
 MUSIC_EARLY, MUSIC_END = 3.0, 4.0
+OUT_TIMES = RAW / "times.json"
+# 2026-11-26 성범 요청: 39번 "나는 전사의 심장과 용기를 갖고있어"를 뺀다(0부터 센 번호 38)
+DROP = {38}
+# 다시 만든 문장으로 바꿔 끼우기 {0부터 센 번호: wav 파일}. 앞뒤 쉼은 EDGE만 남긴 조각이어야 한다
+REPLACE = {58: RAW / "fix59" / "take-1-cut.wav"}  # 59번 "해결해" 다시 만든 것(2026-11-26, 성범이 1번 고름)
 
 def decode(p):
     b = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
@@ -24,7 +29,7 @@ def silences(p):
     en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)]
     return st, en
 
-clips = []
+clips, speech = [], []   # speech: 잘린 조각 안에서 말이 시작하고 끝나는 시각
 for i in range(1, 5):
     p = RAW / f"part-{i}.mp3"
     a = decode(p)
@@ -40,16 +45,28 @@ for i in range(1, 5):
     if len(inner) != 14:
         sys.exit("문장 수가 15가 아님")
     cuts = [max(0, head - EDGE)] + [(s + e) / 2 for s, e in inner] + [min(dur, tail + EDGE)]
-    for a0, a1 in zip(cuts[:-1], cuts[1:]):
+    starts = [head] + [e for s, e in inner]
+    ends = [s for s, e in inner] + [tail]
+    for a0, a1, s0, s1 in zip(cuts[:-1], cuts[1:], starts, ends):
         clips.append(a[int(a0 * SR):int(a1 * SR)])
+        speech.append((s0 - a0, s1 - a0))
 
+for k, f in REPLACE.items():
+    a = decode(f)
+    st, en = silences(f)
+    s0 = en[0] if st and st[0] < 0.01 else 0.0
+    s1 = st[-1] if st and (len(en) < len(st) or en[-1] > len(a) / SR - 0.01) else len(a) / SR
+    clips[k], speech[k] = a, (s0, s1)
+keep = [k for k in range(len(clips)) if k not in DROP]
+clips, speech = [clips[k] for k in keep], [speech[k] for k in keep]
 print("sentences:", len(clips))
 sil = lambda t: np.zeros(int(t * SR), dtype=np.float32)
-parts = [sil(LEAD)]
+parts, times, t = [sil(LEAD)], [], LEAD
 for k, c in enumerate(clips):
     if k:
-        parts.append(sil(GAP))
-    parts.append(c)
+        parts.append(sil(GAP)); t += GAP
+    times.append((round(MUSIC_EARLY + t + speech[k][0] - 0.2, 2), round(MUSIC_EARLY + t + speech[k][1] + 0.2, 2)))
+    parts.append(c); t += len(c) / SR
 parts.append(sil(TAIL))
 voice = np.concatenate(parts)
 pcm = (np.clip(voice, -1, 1) * 32767).astype(np.int16)
@@ -57,6 +74,7 @@ with wave.open(str(OUT_VOICE), "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 vlen = len(voice) / SR
 total = MUSIC_EARLY + vlen + (MUSIC_END - TAIL) + 2.16  # 샘플: 26 = 3 + 18.84 + 4.16
+json.dump({"duration": round(total, 2), "keep": keep, "lines": times}, open(OUT_TIMES, "w"))
 print(f"voice {vlen:.2f}s total {total:.2f}s")
 
 # 음악: 곡 자체가 앞 8초 서서히 커지고 끝 9초 서서히 작아져서, 8초 겹쳐 그대로 더하면 이음새가 평평함

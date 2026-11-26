@@ -234,8 +234,9 @@
       "color": "#111111",
       "cover": "win",
       "tracks": [
-        { "title": "60 Affirmations (KR)", "ko": "자기확언 60문장" },
-        { "title": "60 Affirmations (EN)", "ko": "자기확언 60문장 (영어)" }
+        { "title": "59 Affirmations (KR)", "ko": "자기확언 59문장" },
+        { "title": "60 Affirmations (EN)", "ko": "자기확언 60문장 (영어)", "hidden": true },
+        { "title": "36 Affirmations (KR)", "ko": "자기확언 36문장" }
       ]
     },
     {

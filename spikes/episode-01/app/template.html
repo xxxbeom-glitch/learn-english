@@ -730,10 +730,12 @@ const icons = () => window.lucide && lucide.createIcons();
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const mins = s => `${Math.round(s / 60)} min`;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const has = i => i >= 0 && i < EPS.length;
+/* 숨긴 트랙(albums.json 트랙에 "hidden": true, 2026-11-26 성범 요청으로 Winner's Mindset EN을 숨김): 지우지 않고 목록, 이전·다음, 자동 넘김, 앨범 재생, 화 수에서 뺀다 */
+const HIDE = new Set(SCRIPTS.map((e, i) => i).filter(i => { const e = SCRIPTS[i], d = AD.albums.find(x => x.name === e.course), t = d && !d.groups && (d.tracks || [])[e.n - 1]; return !!(t && t.hidden) }));
+const has = i => i >= 0 && i < EPS.length && !HIDE.has(i);
 const doneIn = al => SCRIPTS.filter((e, i) => e.course === al.name && !e.alt && has(i) && (S.eps[i] || {}).done).length;
 const madeIn = al => SCRIPTS.filter((e, i) => e.course === al.name && !e.alt && has(i)).length;
-const totalIn = al => EPS.reduce((s, t, i) => s + (SCRIPTS[i].course === al.name && !SCRIPTS[i].alt ? t.duration : 0), 0);
+const totalIn = al => EPS.reduce((s, t, i) => s + (SCRIPTS[i].course === al.name && !SCRIPTS[i].alt && !HIDE.has(i) ? t.duration : 0), 0);
 const eps = n => `${n} episode${n === 1 ? '' : 's'}`;
 
 /* 표지: 모든 자리(카드, 앨범, 재생 시트, 미니 플레이어)에 앨범 커버를 쓴다 */
@@ -869,9 +871,12 @@ function trackRows(al, heads) {
   function ko(t) { return heads && KO_TITLE[t] ? `<small>${esc(KO_TITLE[t])}</small>` : '' }
   function one(p, k) {
     const n = k + 1, i = SCRIPTS.findIndex(e => e.course === al.name && e.n === n && !e.alt);
+    if (HIDE.has(i)) return '';
     if (i < 0) return `<li class="trk soon"><div class="trk-go"><span class="tt"><b>${esc(p)}</b>${ko(p)}</span><span class="tm">Coming soon</span></div></li>`;
     const alts = SCRIPTS.map((e, j) => j).filter(j => SCRIPTS[j].alt && SCRIPTS[j].course === al.name && SCRIPTS[j].n === n);
-    return [i, ...alts].map(i => trackRow(i, n, heads)).join('');
+    // 숨긴 트랙은 번호에서도 빼서 보이는 차례대로 EP 번호를 붙인다(2026-11-26)
+    const shown = n - SCRIPTS.filter((e, j) => HIDE.has(j) && e.course === al.name && e.n < n && !e.alt).length;
+    return [i, ...alts].map(i => trackRow(i, shown, heads)).join('');
   }
 }
 function trackRow(i, n, heads) {
@@ -1241,7 +1246,8 @@ function position() {
   if (CAP) NMS('setPositionState', { duration: d, position: p, playbackRate: aSpd });
   else try { navigator.mediaSession.setPositionState({ duration: d, position: p, playbackRate: aSpd }) } catch {}
 }
-/* 목록에서 화를 고르면 처음부터 재생한다 */
+/* 목록에서 화를 고르면 처음부터 재생한다.
+   2026-11-26 곡을 바꿀 때 소리를 0.04초 줄이고 키우는 처리를 넣었다가 확언 트랙에서 찌직 소리가 더 심해져(성범 확인) 같은 날 뺐다 */
 function startEp(i) {
   save();
   if (i !== cur) loadEp(i, false);
