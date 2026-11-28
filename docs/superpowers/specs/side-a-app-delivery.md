@@ -112,6 +112,7 @@
 - **고친 것 (2026-11-13):** 켤 때마다 첫 화(초급 1화)의 들은 기록이 지워지던 문제. 글자 크기를 맞추는 코드가 화를 고르기 전에 저장을 불렀다.
 - 기록은 지금 폰 안에만 저장한다. 들은 기록은 앱 목록의 **자리 번호**로 저장되므로 새 트랙은 목록 뒤에 붙인다(코스 → 팟캐스트 → 심화·고급 → 쉐도잉 → Words 순으로 붙여 왔다). 앞에 끼우면 기록이 어긋난다. 목록을 바꿔야 하면 The Replay 합치기처럼 앱이 한 번 옮기게 한다([팟캐스트](side-a-podcasts.md)).
 - 폰 저장소가 지워지면 기록은 사라진다. 첫 버전에서는 받아들인다.
+- **2026-11-14 구글 로그인 연결(성범 요청):** Firebase 프로젝트 `fuckmyprojects`(표시 이름 FUCKMYPROJECTS, Firebase CLI 계정 psblove88)에 안드로이드 앱 'Side A'(`com.seongbeom.sidea`, App ID `1:868097600513:android:210fd8086a630c0abaa400`)를 등록하고 서명 키 SHA-1, SHA-256을 넣었다. 구글 로그인 제공업체는 이 프로젝트에 이미 켜져 있었다(todaydiary 앱과 같이 씀). 앱은 `@capacitor-firebase/authentication` 8.6.0, 설정 파일 `side-a/android/app/google-services.json`. 아래 줄의 `xxx.beom@gmail.com` 계정 계획은 이것으로 바뀌었다. 들은 기록(Firestore)은 아직. 이 Firebase 프로젝트는 여러 앱이 같이 쓰므로 기준 기록은 `D:\project\firebase-fuckmyprojects\README.md`에 둔다(2026-11-14 성범 "파이어베이스 관련한건 아에 따로 기록").
 - 나중에: 구글 로그인(Firebase Authentication)과 들은 기록(Firestore). Firebase는 `xxx.beom@gmail.com` 계정의 무료 Spark 요금제로 두고 카드 등록이 필요한 Blaze로 올리지 않는다. Supabase는 무료 프로젝트 한도 때문에 쓰지 않는다.
 
 ## 6. 백그라운드 재생

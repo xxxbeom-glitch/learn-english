@@ -461,10 +461,10 @@ body.lyr-ko .pip .ln .ko { font: 700 var(--lyr)/1.3 var(--sans); margin-top: 0 }
   <main class="view gut" id="vSettings" hidden>
     <header class="head"><span></span><h1>Settings</h1><span></span></header>
     <h2 class="grp-t">Account</h2>
-    <div class="grp">
+    <div class="grp" id="acctGrp">
       <button class="row two" data-signin><span class="row-t"><b>Sign in</b><small>Save your listening history with Google</small></span><span><i data-lucide="chevron-right"></i></span></button>
     </div>
-    <p class="grp-d">Sign in to keep where you left off and how much you listened, even after reinstalling the app or changing phones.</p>
+    <p class="grp-d" id="acctD">Sign in to keep where you left off and how much you listened, even after reinstalling the app or changing phones.</p>
     <h2 class="grp-t">Notifications</h2>
     <div class="grp">
       <div class="row"><b>Push notifications</b><button class="sw" role="switch" data-push aria-checked="true" aria-label="Push notifications"></button></div>
@@ -474,8 +474,9 @@ body.lyr-ko .pip .ln .ko { font: 700 var(--lyr)/1.3 var(--sans); margin-top: 0 }
     <div class="grp">
       <button class="row" data-sheet="size"><b>Lyrics text size</b><span><em id="sizeVal" style="font-style:normal">Default</em><i data-lucide="chevron-right"></i></span></button>
       <button class="row" data-sheet="lyr"><b>Podcast lyrics</b><span><em class="lyrVal" style="font-style:normal">English + Korean</em><i data-lucide="chevron-right"></i></span></button>
+      <div class="row"><b>Picture-in-picture</b><button class="sw" role="switch" data-pip aria-checked="true" aria-label="Picture-in-picture"></button></div>
     </div>
-    <p class="grp-d">Podcast lyrics can show English with Korean, English only, or Korean only. You can also change the text size with the zoom button on the player.</p>
+    <p class="grp-d">Podcast lyrics can show English with Korean, English only, or Korean only. You can also change the text size with the zoom button on the player. With picture-in-picture on, lyrics keep showing in a small window when you go home while playing.</p>
     <h2 class="grp-t">Game</h2>
     <div class="grp">
       <button class="row" data-sheet="gn"><b>Sentence game</b><span><em id="gnVal" style="font-style:normal">10 questions</em><i data-lucide="chevron-right"></i></span></button>
@@ -695,7 +696,7 @@ const store = { get() { try { return JSON.parse(localStorage.getItem('course-1')
                 set(v) { try { localStorage.setItem('course-1', JSON.stringify(v)) } catch {} } };
 const first = store.get();
 /* loop: all(앨범 전체 반복) → one(한 화 반복) → off. size: 가사 글자 0·1·2 단계. ko: 팟캐스트 한국어 해석 */
-const S = Object.assign({ ep: 0, eps: {}, pos: 0, done: false, loop: 'all', size: 0, ko: true, dled: [], push: true }, first);
+const S = Object.assign({ ep: 0, eps: {}, pos: 0, done: false, loop: 'all', size: 0, ko: true, dled: [], push: true, pip: true }, first);
 /* 2026-11-10 The Replay 8화(4부작 2개)를 2트랙으로 합쳐 그 뒤 화의 자리 번호가 6칸 당겨졌다. 옛 기록을 한 번 옮긴다.
    합친 트랙은 네 부를 다 들었을 때만 다 들은 것으로 치고, 들던 위치는 처음으로 돌린다 */
 if ((S.lay || 0) < 1) {
@@ -721,7 +722,7 @@ if ((S.lay || 0) < 1) {
 }
 const save = () => {
   S.eps[cur] = { done: S.done, pos: S.pos };
-  store.set({ lay: S.lay, ids: S.ids, ep: cur, eps: S.eps, loop: S.loop, size: S.size, lyr: S.lyr, push: S.push, started: S.started });
+  store.set({ lay: S.lay, ids: S.ids, ep: cur, eps: S.eps, loop: S.loop, size: S.size, lyr: S.lyr, push: S.push, pip: S.pip, started: S.started });
 };
 /* 시작 애니메이션: 모이기(마지막 타원 1.88초에 자리) → 쉼 → 출렁임(2.2초부터, 마지막 타원 3.46초에 끝) → 커지며 사라짐(0.5초) */
 setTimeout(() => { const el = $('intro'); el.classList.add('out'); setTimeout(() => el.remove(), 520); }, Math.max(300, (matchMedia('(prefers-reduced-motion: reduce)').matches ? 400 : 3700) - performance.now()));
@@ -1132,7 +1133,8 @@ window.addEventListener('sidea-pip', e => {
 });
 addEventListener('resize', () => { if (PIP.on) { if (CM.hold) cmMark(); else pipLine(lastI, true) } });
 window.addEventListener('sidea-pip-act', e => { const fn = ACTIONS[e.detail]; if (fn) fn() });
-const pipTell = () => { try { window.SideAPip && SideAPip.setPlaying(isOn()) } catch {} };
+/* 2026-11-28 성범 "pip 기능 설정에서 켜고 끌수있게": 설정에서 끄면 재생 중이어도 안드로이드에 '멈춤'으로 알려 작은 창이 뜨지 않는다 */
+const pipTell = () => { try { window.SideAPip && SideAPip.setPlaying(isOn() && S.pip !== false) } catch {} };
 /* 지금 줄은 가사 영역 위쪽 22%쯤에 둔다 */
 function center(i, jump) {
   const box = $('script'), el = box.querySelector(`[data-i="${Math.max(i, 0)}"]`);
@@ -1636,6 +1638,29 @@ function pvPlay(kind, rate) {
     });
   }, 180);
 }
+/* 구글 로그인(2026-11-14 성범 "파이어베이스 FUCKMYPROJECTS 프로젝트 안에 side a 프로젝트 만들어서 연결해줘 구글 계정까지").
+   Firebase 프로젝트 fuckmyprojects의 안드로이드 앱 'Side A'. 폰 앱에서만 된다(@capacitor-firebase/authentication). 들은 기록 올리기는 아직 없다 */
+const FA = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.isPluginAvailable && Capacitor.isPluginAvailable('FirebaseAuthentication'));
+let acctUser = null, acctBusy = false;
+const faCall = (m, o = {}) => Capacitor.nativePromise('FirebaseAuthentication', m, o);
+function acctDraw() {
+  const u = acctUser, esc = x => String(x || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  $('acctGrp').innerHTML = u
+    ? `<div class="row two"><span class="row-t"><b>${esc(u.displayName || u.email || 'Signed in')}</b><small>Signed in with Google</small></span></div><button class="row" data-signout><b>Sign out</b></button>`
+    : `<button class="row two" data-signin><span class="row-t"><b>Sign in</b><small>Save your listening history with Google</small></span><span><i data-lucide="chevron-right"></i></span></button>`;
+  $('acctD').textContent = u ? 'Your account is connected. Saving your listening history to it comes in a later update.' : 'Sign in to keep where you left off and how much you listened, even after reinstalling the app or changing phones.';
+  icons();
+}
+function acctLoad() { if (!FA) return; faCall('getCurrentUser').then(r => { acctUser = r && r.user || null; acctDraw() }).catch(() => {}) }
+function acctIn() {
+  if (!FA) return toast('Sign-in works in the phone app.');
+  if (acctBusy) return; acctBusy = true;
+  faCall('signInWithGoogle').then(r => { acctUser = r && r.user || null; acctDraw(); if (acctUser) toast('Signed in.') })
+    .catch(e => { const m = String(e && (e.message || e.code) || ''); if (!/cancel/i.test(m)) toast("Couldn't sign in. Try again.") })
+    .finally(() => { acctBusy = false });
+}
+function acctOut() { if (!FA) return; faCall('signOut').then(() => { acctUser = null; acctDraw(); toast('Signed out.') }).catch(() => toast("Couldn't sign out. Try again.")) }
+acctLoad();
 function spdSync() { $('aspdVal').textContent = aSpd.toFixed(1); $('gspdVal').textContent = gSpd.toFixed(1) }
 function renderAspd() { const r = $('aRate'); r.min = A_RATE.min; r.max = A_RATE.max; r.step = A_RATE.step; r.value = aSpd; aSpdShow() }
 function aSpdShow() { const r = $('aRate'); r.style.setProperty('--p', (r.value - r.min) / (r.max - r.min) * 100 + '%'); $('aRateV').textContent = (+r.value).toFixed(1) }
@@ -1756,10 +1781,12 @@ document.addEventListener('click', e => {
   if (t.closest('[data-pp]')) return togglePlay();
   if (t.closest('[data-back]')) return back();
   if (t.closest('[data-push]')) { S.push = !S.push; save(); syncDl(); return }
+  if (t.closest('[data-pip]')) { S.pip = !S.pip; save(); syncDl(); pipTell(); return }
   if (t.closest('[data-deldl]')) return go('del');
   if (t.closest('[data-delok]')) { closeSheets(); deleteDownloads(); return }
   if (t.closest('[data-gquitok]')) { closeSheets(); gQuit(); return }
-  if (t.closest('[data-signin]')) { toast('Sign-in is coming in a later update.'); return }
+  if (t.closest('[data-signin]')) { acctIn(); return }
+  if (t.closest('[data-signout]')) { acctOut(); return }
   const sn = t.closest('[data-snd]'); if (sn) return sndPlay(+sn.dataset.snd);
   const st = t.closest('[data-sndtab]'); if (st) return sndShow(st.dataset.sndtab);
   if (gameClick(t)) return;
@@ -1874,6 +1901,7 @@ a.addEventListener('error', () => {
 /* 설정 · Downloads. 소리는 앱 안에 없고(2026-11-10 R2로 옮김), 한 번 들은 화만 기기(audio-v1)에 남는다 */
 function syncDl() {
   document.querySelectorAll('[data-push]').forEach(b => b.setAttribute('aria-checked', String(!!S.push)));
+  document.querySelectorAll('[data-pip]').forEach(b => b.setAttribute('aria-checked', String(S.pip !== false)));
 }
 async function showStorage() {
   let mb = 0;
