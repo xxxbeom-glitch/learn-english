@@ -155,7 +155,9 @@ def main():
               # 2026-11-26 자기확언(한국어, Han 목소리 + 음악). 시간표는 audio/affirmation-main/에서 만든 r4-01.json
               "r4": ("자기확언", ["Han"]),
               # 2026-11-26 기도문(한국어, Han 목소리 + 피아노). 시간표는 audio/pray-main/에서 만든 r5-01.json
-              "r5": ("기도문", ["Han"])}
+              "r5": ("기도문", ["Han"]),
+              # 2026-11-30 철학 오디오북 '어떻게 살아야 하나'(한국어 낭독, 장마다 목소리 다름). 시간표는 audio/howtolive-main/make_app_track.py로 만든 r6-NN.json
+              "r6": ("어떻게 살아야 하나", ["낭독"])}
     for src in sorted((HERE / "audio" / "podcast").glob("r*-*.json")):
         p = json.loads(src.read_text(encoding="utf-8"))
         al, n = src.stem.split("-")

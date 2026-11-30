@@ -1223,7 +1223,7 @@ function artwork(e) {
     return arts[k] = c.toDataURL('image/png');
   } catch { return '' }
 }
-const ACTIONS = { play: () => play(), pause: () => halt(), previoustrack: () => step(-1), nexttrack: () => step(1),
+const ACTIONS = { play: () => play(), pause: () => halt(), previoustrack: () => prevTrack(), nexttrack: () => step(1),
   seekbackward: () => nudge(-5), seekforward: () => nudge(5), seekto: d => d && d.seekTime != null && seekTo(d.seekTime, isOn()) };
 let metaKey = '';
 if (CAP) Object.entries(ACTIONS).forEach(([action, fn]) => CAP.nativeCallback('MediaSession', 'setActionHandler', { action }, d => fn(d || {})));
@@ -1239,7 +1239,7 @@ function media(state) {
   try {
     navigator.mediaSession.playbackState = state;
     navigator.mediaSession.metadata = new MediaMetadata(meta);
-    Object.entries(ACTIONS).forEach(([k, fn]) => { try { navigator.mediaSession.setActionHandler(k, k === 'previoustrack' && nextIn(-1) === undefined || k === 'nexttrack' && nextIn(1) === undefined ? null : fn) } catch {} });
+    Object.entries(ACTIONS).forEach(([k, fn]) => { try { navigator.mediaSession.setActionHandler(k, k === 'nexttrack' && nextIn(1) === undefined ? null : fn) } catch {} });
   } catch {}
 }
 function position() {
@@ -1260,6 +1260,8 @@ function startEp(i) {
   setTimeout(() => { lastI = -2; tick(true) }, 450);
 }
 function step(n) { const i = nextIn(n); if (i !== undefined) startEp(i) }
+/* 이전 버튼: 3초 넘게 들었거나 앞 화가 없으면 지금 화 처음으로, 3초 안이면 앞 화로(다른 플레이어처럼, 2026-11-30 성범 요청). 미니 플레이어 밀기는 그대로 앞 화 */
+function prevTrack() { if ((ready ? a.currentTime : S.pos) > 3 || nextIn(-1) === undefined) seekTo(0, isOn()); else step(-1) }
 function nudge(s) { const t = Math.max(0, Math.min((a.duration || T.duration) - .1, (ready ? a.currentTime : S.pos) + s)); seekTo(t, isOn()) }
 
 /* 문장 게임(Game 탭, 2026-11-13 정식판. 2026-11-11 Lab 시험판을 대신한다). 문장을 듣고 단어 카드를 눌러 밑줄 빈칸을 왼쪽부터 채운다.
@@ -1841,7 +1843,7 @@ document.addEventListener('click', e => {
   }, { passive: false });
   box.addEventListener('touchcancel', () => { x0 = undefined; mode = null; put(0, 250) });
 })();
-$('prev').onclick = () => step(-1);
+$('prev').onclick = () => prevTrack();
 $('next').onclick = () => step(1);
 $('optRep').onclick = () => setLoop(LOOP[S.loop][0]);
 $('optCm').onclick = () => { CM.off = !CM.off; try { localStorage.setItem('sidea-cm-off', CM.off ? 1 : '') } catch {} if (CM.off && CM.hold) halt(); renderScript(); tick(true); cmRow() };
@@ -1929,7 +1931,7 @@ function loadEp(i, resume) {
   $('npTitle').textContent = E.title; syncSub();
   $('miniArt').innerHTML = albumCover(al, 'xs'); $('miniTitle').textContent = E.title; $('miniSub').textContent = nameOf(al);
   $('seek').max = T.duration; $('dur').textContent = mmss(T.duration);
-  $('prev').disabled = nextIn(-1) === undefined; $('next').disabled = nextIn(1) === undefined;
+  $('prev').disabled = false; $('next').disabled = nextIn(1) === undefined;
   syncKo();
   if (!$('vHome').hidden) renderHome();
   if (!$('vAlbum').hidden) renderAlbum();
