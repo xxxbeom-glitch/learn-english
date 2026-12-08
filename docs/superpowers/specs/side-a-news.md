@@ -71,11 +71,23 @@
 | 월요일 다시 만들기 | 월 10:00 | `0 1 * * 1` | 05:00에 못 했을 때만(check가 todo) 만들기 |
 | 월요일 늦은 푸시 | 월 10:30 | `30 1 * * 1` | `daily.py push --late` (06:00 뒤에 올라간 날만) |
 
-클라우드 환경 `sidea-news` (성범이 claude.ai/code에서 만든다. 키 값은 Claude가 넣지 않는다):
+만든 예약 작업(2026-12-08, 연결 커넥터 없음 `clear_mcp_connections`). 고치거나 지우는 곳: https://claude.ai/code/routines
 
-- 환경 변수: `GOOGLE_TTS_API_KEY`(`.env`와 같은 값), `CLOUDFLARE_API_TOKEN`(Cloudflare psblove88 계정, 권한 Workers R2 Storage Edit), `SIDEA_FCM_KEY`(`signing/sidea-news-push.oneline.txt` 내용 한 줄)
-- 허용 주소: `media.naver.com`, `n.news.naver.com`, `texttospeech.googleapis.com`, `oauth2.googleapis.com`, `fcm.googleapis.com`, `api.cloudflare.com`, `pub-54e325ce90af4f1bad3644fc22432096.r2.dev`, 그리고 기본 패키지 저장소(npm, pypi, apt)
-- 준비 스크립트: `apt-get install -y ffmpeg` (없을 때), `pip install google-auth requests`
+| 이름 | id | 허용 도구 |
+|---|---|---|
+| Side A 뉴스 만들기 (월~토 05:00) | `trig_01F6Zgs3NafjcyqeffsjZiU7` | Bash, Read, Write, Edit, Glob, Grep |
+| Side A 뉴스 푸시 (월~토 06:00) | `trig_01LzdtmvkiKK9n6aLbmQ9vcp` | Bash, Read |
+| 월요일 다시 만들기 (10:00) | `trig_01AEW1AgJED8pYFzeZcJ1uAa` | 만들기와 같음 |
+| 월요일 늦은 푸시 (10:30) | `trig_01AtHfEG2QJA1RHWnfZgkNgr` | 푸시와 같음 |
+
+넣은 글은 `news/routine_prompt.md`와 같다.
+
+클라우드 환경 `sidea-news` (id `env_01MVcqmPTJU3vtdGTWXY7sAB`, 2026-12-08 Claude가 크롬으로 만들고 키 값만 성범이 넣음):
+
+- 환경 변수: `GOOGLE_TTS_API_KEY`(`.env`와 같은 값), `CLOUDFLARE_API_TOKEN`(Cloudflare psblove88 계정의 토큰 `sidea-news-r2`, 권한 Workers R2 저장 공간 편집, 만료 없음), `SIDEA_FCM_KEY`(`signing/sidea-news-push.oneline.txt` 내용 한 줄)
+- 네트워크: 제한(허용 주소만) + 패키지 관리자 허용. 허용 주소: `media.naver.com`, `n.news.naver.com`, `texttospeech.googleapis.com`, `oauth2.googleapis.com`, `www.googleapis.com`, `fcm.googleapis.com`, `api.cloudflare.com`, `pub-54e325ce90af4f1bad3644fc22432096.r2.dev`
+- 준비 스크립트: ffmpeg 없으면 `apt-get install`, `pip install google-auth requests`, `npm install -g wrangler`
+- 시험 실행(2026-12-08 15:10): 만들기는 키 두 개 확인 뒤 check가 done이라 바로 끝남(TTS와 R2 올리기는 아직 클라우드에서 안 돌려 봄), 푸시는 FCM 접수 성공
 
 대본 형식(`news/data/<날짜>/script.md`, 공개 저장소에 없으므로 여기 적는다):
 
@@ -103,5 +115,5 @@
 
 1. PC에서 시험 (2026-12-08 끝: 26분 판을 들어 보고 15~20분, Kore로 정함. 19분 26초 판 만듦)
 2. 앱 섹션과 푸시 알림, APK 다시 설치 (2026-12-08 끝: 홈 Morning Brief 선반과 2026년 12월 앨범, 12월 8일 트랙 R2 판 202612081151, S24+와 Z플립5에 APK 설치, S24+에서 시험 알림 도착과 눌러서 앨범 열림 확인)
-3. 클라우드 환경(허용 주소: 네이버 뉴스, 구글 TTS, R2, FCM)과 비밀 키, 예약 작업(05:00 시작, 06:00 푸시, 월요일 예외 10:00/10:30)
+3. 클라우드 환경(허용 주소: 네이버 뉴스, 구글 TTS, R2, FCM)과 비밀 키, 예약 작업(05:00 시작, 06:00 푸시, 월요일 예외 10:00/10:30) (2026-12-08 설정 끝: 환경과 예약 작업 4개, 시험 실행에서 키 확인과 푸시 성공. 첫 실제 만들기는 12-09 05:00)
 4. 일주일 지켜보며 사용량과 품질 조정

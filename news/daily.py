@@ -6,6 +6,7 @@ python news/daily.py collect          오늘 지면 기사 모으기 → news/da
 python news/daily.py build "부제"      음성(build_tts) → 앱 트랙(make_app_track) → R2 올리기(publish_news)
 python news/daily.py push [--late]    오늘 뉴스가 R2에 있으면 푸시. --late(월요일 10:30): 06:00 뒤에 올라간 날만 보낸다(06:00에 이미 보냈으면 안 보냄)
 
+지난 날짜로 돌리기: 환경 변수 SIDEA_NEWS_DATE=YYYY-MM-DD (2026-12-08 성범 요청, 지난 날 뉴스를 실전 시험으로 만들 때)
 필요한 환경 변수: GOOGLE_TTS_API_KEY, CLOUDFLARE_API_TOKEN(R2 쓰기), SIDEA_FCM_KEY(FCM 서비스 계정 키 JSON 글자)
 필요한 프로그램: python3, ffmpeg/ffprobe, node(npx wrangler), pip google-auth requests
 """
@@ -24,6 +25,9 @@ WEEK = "월화수목금토일"
 
 
 def today():
+    import os
+    if os.environ.get("SIDEA_NEWS_DATE"):
+        return datetime.date.fromisoformat(os.environ["SIDEA_NEWS_DATE"])
     return datetime.datetime.now(KST).date()
 
 
