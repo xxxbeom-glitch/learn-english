@@ -16,3 +16,7 @@ spikes/episode-01/app/*.len
 spikes/episode-01/app/game/
 spikes/episode-01/app/episode-01.html
 spikes/episode-01/data-pack/
+
+# 아침 경제 뉴스(2026-12-08): 기사 본문과 대본, 음성은 공개 저장소에 올리지 않는다(신문 저작권)
+news/data/
+news/samples/
