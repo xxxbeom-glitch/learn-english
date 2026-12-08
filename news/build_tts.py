@@ -6,9 +6,12 @@ python build_tts.py --sample 목소리1 목소리2 ...                   → new
 - '# ' 제목 줄과 그 아래 '출처', '고른 기사' 줄은 읽지 않는다. '## ' 소제목은 읽고, 앞뒤로 긴 쉼을 둔다.
 - 문단(또는 소제목) 하나씩 요청해 wav로 받고, 쉼을 넣어 이어 붙인다. 문단마다 시작과 끝 시각을 news-<목소리>-units.json에 남긴다(앱 가사용, 2026-12-08).
 - 쓴 글자 수를 마지막에 알려 준다.
+- 읽는 말(2026-12-08 성범 요청): 대본은 앱 가사에 그대로 보이므로 ETF, PER, %처럼 신문에 쓰는 대로 쓰고, 음성으로 보낼 때만 speak()가
+  news/tts_read.json 표와 대본 속 ETF{이티에프} 같은 중괄호 읽기로 바꾼다. 바꾼 뒤에도 영어 약자가 남으면 멈춘다(엉뚱하게 읽지 않게).
 """
 import base64
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -31,6 +34,25 @@ def key():
         if l.startswith("GOOGLE_TTS_API_KEY="):
             return l.split("=", 1)[1].strip()
     sys.exit("GOOGLE_TTS_API_KEY 없음")
+
+
+READ = {k: v for k, v in json.loads((HERE / "tts_read.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+
+
+def speak(t):
+    """화면 글자 → 읽는 말. 'ETF{이티에프}'는 중괄호 안을 읽고, 나머지 약자와 기호는 READ 표로 바꾼다."""
+    t = re.sub(r"([^\s{}]+)\{([^{}]+)\}", r"\2", t)
+    for k in sorted(READ, key=len, reverse=True):
+        if k.startswith("%"):
+            t = t.replace(k, READ[k])
+        else:
+            t = re.sub(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z])", READ[k], t)
+    return t
+
+
+def leftover(us):
+    """읽는 말로 바꾼 뒤에도 남은 영어 낱말"""
+    return sorted({w for _, t in us for w in re.findall(r"[A-Za-z]{2,}", speak(t))})
 
 
 def units(md):
@@ -112,6 +134,8 @@ def main():
     src = Path(sys.argv[1])
     voice = sys.argv[2] if len(sys.argv) > 2 else "Kore"  # 2026-12-08 성범 결정
     us = units(src.read_text(encoding="utf-8"))
+    if leftover(us):
+        sys.exit(f"읽는 말이 없는 영어가 있어요: {', '.join(leftover(us))}. 대본에 ETF{{이티에프}}처럼 붙이거나 news/tts_read.json에 더하세요")
     tmp = Path(tempfile.mkdtemp())
     wavs = []
     for i, (k_, t) in enumerate(us):
@@ -119,7 +143,7 @@ def main():
             wavs.append(None)
             continue
         w = tmp / f"{i:03d}.wav"
-        synth(k, t, voice, w)
+        synth(k, speak(t), voice, w)
         wavs.append(w)
         print(f"{i + 1}/{len(us)}", flush=True)
     out = src.parent / f"news-{voice}.mp3"
@@ -127,7 +151,7 @@ def main():
     # 단위별 시각: news/make_app_track.py가 가사 줄 시간을 정할 때 쓴다
     (src.parent / f"news-{voice}-units.json").write_text(json.dumps(
         [{"kind": k_, "text": t, "t": tm} for (k_, t), tm in zip(us, times)], ensure_ascii=False, indent=1), encoding="utf-8")
-    print("저장:", out, "쓴 글자 수:", sum(len(t) for _, t in us))
+    print("저장:", out, "쓴 글자 수:", sum(len(speak(t)) for _, t in us))
 
 
 if __name__ == "__main__":

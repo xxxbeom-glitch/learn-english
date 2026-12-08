@@ -1,6 +1,7 @@
 """그날 뉴스 트랙 하나만 R2에 올린다. PC 폴더 없이 돈다 (2026-12-08, 3단계 클라우드 예약 작업용).
 
-python news/publish_news.py 2026-12-08 [--dry]
+python news/publish_news.py 2026-12-08 [--dry] [--tag A]
+- --tag A: make_app_track.py --tag 로 만든 시험안 트랙(n-YYYYMMDD-a)을 올린다
 - 먼저 make_app_track.py가 만든 것: spikes/episode-01/audio/news/n-YYYYMMDD.json(시간표), spikes/episode-01/app/n-YYYYMMDD.webm(소리), news-albums.json
 - 지금 R2에 올라가 있는 판(manifest, content, albums)을 받아 뉴스 화 하나만 더하거나 바꾸고, 다른 앨범은 손대지 않는다.
 - 올리는 것은 딱 넷: audio/n-YYYYMMDD.webm, data/content-지문.json, data/albums-지문.json, data/manifest.json(맨 마지막)
@@ -45,8 +46,9 @@ def put(key, path, ctype, cache):
 def main():
     day = sys.argv[1]
     dry = "--dry" in sys.argv
+    tag = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else None
     d = datetime.date.fromisoformat(day)
-    stem = f"n-{d:%Y%m%d}"
+    stem = f"n-{d:%Y%m%d}" + (f"-{tag.lower()}" if tag else "")
     tl = json.loads((APP / "audio" / "news" / f"{stem}.json").read_text(encoding="utf-8"))
     webm = APP / "app" / f"{stem}.webm"
     audio = webm.read_bytes()
@@ -70,7 +72,7 @@ def main():
     new["content"], new["albums"] = f"content-{sig(cb)}.json", f"albums-{sig(ab)}.json"
     new["v"] = max(int(datetime.datetime.now(KST).strftime("%Y%m%d%H%M")), mf["v"] + 1)
 
-    out = HERE / "data" / day / "publish"
+    out = HERE / "data" / day / (f"style-{tag}" if tag else "") / "publish"
     out.mkdir(parents=True, exist_ok=True)
     files = {new["content"]: cb, new["albums"]: ab, "manifest.json": json.dumps(new, ensure_ascii=False).encode("utf-8")}
     for name, b in files.items():

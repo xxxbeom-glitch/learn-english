@@ -30,7 +30,9 @@
 
 - 해설자는 존댓말 강사. 이름 부르기, 잡담 없이 친절하게.
 - 숫자와 사실은 기사에 있는 것만 쓴다. 지어내지 않는다.
-- 기호 대신 읽는 말로: 퍼센트, 달러, 피이알, 이티에프처럼.
+- 대본 글자는 앱 가사에 그대로 보인다. 그래서 영어 약자와 기호는 신문에 쓰는 대로 쓴다: ETF, PER, PBR, AI, LG, %(2026-12-08 성범 요청, "앱에 이티에프, 피이알로 보이니 이상해"). 단위는 한글로(달러, 원).
+- 읽는 말은 음성 만들 때만 바뀐다: `news/tts_read.json` 표(ETF→이티에프, %→퍼센트 등). 표에 없는 약자는 대본에 `NVDA{엔비디아}`처럼 중괄호로 읽는 말을 붙인다(가사에는 중괄호 부분이 안 보임). 읽는 말이 없는 영어가 남으면 `build_tts.py`가 멈춘다.
+- 회사와 사람 이름은 신문처럼 한글로 쓴다(테슬라, 엔비디아, 오픈AI).
 - 투자 판단은 권하지 않고, 이해를 돕는 데서 멈춘다.
 - 짜임: 여는 말(오늘 다룰 목록) → 깊게 다루는 기사 5개 → 짧게 듣는 소식 2~3개 → 마무리(깊게 다룬 5개를 한 줄씩 다시 정리).
 - 기사별 소제목은 읽으니 말하듯 쓴다: "첫 번째 소식이에요. 미국 주식시장이 이제 하루 23시간 열려요." '여는 말', '마무리' 소제목은 읽지 않는다 (2026-12-08 성범 요청).
@@ -41,7 +43,7 @@
 |---|---|
 | `news/collect_hk.py` | 지면 목록과 본문을 모아 `news/data/YYYY-MM-DD/articles.json`에 저장 |
 | `news/build_tts.py` | `script.md`를 Chirp 3 HD로 읽혀 mp3 한 개로 (64kbps 모노, 약 20분에 9MB). 2026-12-08부터 문단(소제목) 하나씩 요청해 쉼(문단 0.6초, 소제목 앞뒤 1.4초)을 넣어 잇고, 문단마다 시각을 `news-Kore-units.json`에 남긴다(앱 가사용). 전에는 1400자씩 묶어 가사 줄 시간을 정확히 못 찾았다 |
-| `news/make_app_track.py` | 그날 트랙을 앱용으로: 시간표 `spikes/episode-01/audio/news/n-YYYYMMDD.json`(가사 줄은 문장 하나씩, 문단 시각 안에서 쉼으로 문장 경계를 고름), 소리 `app/n-YYYYMMDD.webm`(Opus 24kbps), `news-albums.json`의 월 앨범에 트랙 추가. 부제는 두 번째 인자 |
+| `news/make_app_track.py` | `--tag A`면 `news/data/날짜/style-A/`의 시험안을 트랙 `n-YYYYMMDD-a`(제목 끝 " A안")로 만든다(`publish_news.py --tag A`로 올림). 그날 트랙을 앱용으로: 시간표 `spikes/episode-01/audio/news/n-YYYYMMDD.json`(가사 줄은 문장 하나씩, 문단 시각 안에서 쉼으로 문장 경계를 고름), 소리 `app/n-YYYYMMDD.webm`(Opus 24kbps), `news-albums.json`의 월 앨범에 트랙 추가. 부제는 두 번째 인자 |
 | `news/send_push.py` | 푸시 보내기. 인증은 `SIDEA_FCM_KEY`(키 JSON 글자, 클라우드), `GOOGLE_APPLICATION_CREDENTIALS`(키 파일 경로), PC의 gcloud 로그인 순서 |
 | `news/publish_news.py` | 그날 트랙 하나만 R2에 올린다. 지금 R2 판을 받아 뉴스 화 하나만 더하므로 PC 폴더가 없어도 된다. 올리는 것은 소리, content, albums, manifest 넷뿐이고 그 밖의 것이 끼면 멈춘다. `--dry`는 올리지 않고 파일만 만든다 |
 | `news/news_pack.py` | 뉴스 화를 내용 묶음에 합치는 공용 코드. `data_pack.py`도 쓴다: PC에서 다른 앨범을 올릴 때 R2에만 있는 뉴스(클라우드가 올린 것)를 받아 합쳐서 지워지지 않게 한다 |

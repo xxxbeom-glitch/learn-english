@@ -1,6 +1,7 @@
 """그날 뉴스 해설을 Side A 앱 트랙으로: 시간표(가사)와 소리(webm)를 만들고 news-albums.json의 월 앨범에 넣는다.
 
-python news/make_app_track.py 2026-12-08 ["부제"]
+python news/make_app_track.py 2026-12-08 ["부제"] [--tag A]
+- --tag A: 같은 날 대본 시험안(2026-12-08 성범 요청, 짧은 스타일 비교). news/data/<날짜>/style-A/ 를 읽고 트랙 이름 'n-YYYYMMDD-a', 제목 끝에 ' A안'
 - 읽는 것: news/data/<날짜>/script.md, news-Kore.mp3 (build_tts.py 결과)
 - 만드는 것: spikes/episode-01/audio/news/n-YYYYMMDD.json (시간표), spikes/episode-01/app/n-YYYYMMDD.webm (Opus 24kbps 모노)
 - spikes/episode-01/news-albums.json: kind 'news' 월 앨범(name '뉴스 YYYY-MM')이 없으면 만들고(새 달이 앞), 트랙을 날짜 차례로 넣는다. 앱은 최신을 위에 보인다.
@@ -33,6 +34,11 @@ def silences(f):
     s = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", err)]
     e = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)]
     return [(a, b) for a, b in zip(s, e) if a > 0.1]
+
+
+def show(t):
+    """가사에 보일 글자: 'ETF{이티에프}'의 중괄호 읽기를 뺀다(읽기는 build_tts.speak가 쓴다)"""
+    return re.sub(r"\{[^{}]+\}", "", t)
 
 
 def parse(md):
@@ -107,11 +113,17 @@ def timing(paras, spans, sil):
 
 
 def main():
-    day = sys.argv[1]
+    argv = sys.argv[1:]
+    tag = None
+    if "--tag" in argv:
+        i = argv.index("--tag")
+        tag = argv[i + 1]
+        del argv[i:i + 2]
+    day = argv[0]
     d = datetime.date.fromisoformat(day)
-    src = HERE / "data" / day
+    src = HERE / "data" / day / (f"style-{tag}" if tag else "")
     mp3 = src / "news-Kore.mp3"
-    blocks = parse((src / "script.md").read_text(encoding="utf-8"))
+    blocks = parse(show((src / "script.md").read_text(encoding="utf-8")))
     paras, keys = [], []  # 문단들, 문장마다 묶음 번호
     for k, (_, _, ps) in enumerate(blocks):
         for p in ps:
@@ -130,8 +142,8 @@ def main():
         if not secs or secs[-1]["key"] != key:
             secs.append({"key": key, "title": blocks[k][0], "start": round(a, 2)})
         lines.append({"speaker": "", "text": t, "section": key, "kind": "line", "start": round(a, 2), "end": round(b, 2)})
-    stem = f"n-{d:%Y%m%d}"
-    title = f"{d.month}월 {d.day}일 {WEEK[d.weekday()]}요일"
+    stem = f"n-{d:%Y%m%d}" + (f"-{tag.lower()}" if tag else "")
+    title = f"{d.month}월 {d.day}일 {WEEK[d.weekday()]}요일" + (f" {tag}안" if tag else "")
     (APP / "audio" / "news").mkdir(parents=True, exist_ok=True)
     (APP / "audio" / "news" / f"{stem}.json").write_text(
         json.dumps({"title": title, "duration": round(total, 2), "sections": secs, "lines": lines}, ensure_ascii=False, indent=1),
@@ -148,8 +160,8 @@ def main():
               "about": "한국경제 아침 해설", "color": "#14202e", "tracks": []}
         albums.insert(0, al)  # 새 달이 앞(홈 선반에서 왼쪽)
     track = {"title": title}
-    if len(sys.argv) > 2:
-        track["ko"] = sys.argv[2]
+    if len(argv) > 1:
+        track["ko"] = argv[1]
     al["tracks"] = [t for t in al["tracks"] if t["title"] != title] + [track]
     al["tracks"].sort(key=lambda t: tuple(int(x) for x in re.findall(r"\d+", t["title"])[:2]))
     path.write_text(json.dumps(albums, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
