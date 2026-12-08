@@ -60,6 +60,45 @@
 
 (옛 메모) 3단계 전에 풀 것: 위 순서는 PC 폴더 전체(`build_page.py`가 다른 앨범의 소리와 시간표를 다 읽음, 그중 많은 파일이 git에 없음)를 전제로 한다. 클라우드 예약 작업에서는 그 파일들이 없으므로, 뉴스만 따로 묶어 올리는 길(예: 그날 시간표만 기존 R2 내용 묶음에 더하기)을 만들어야 한다. 푸시도 클라우드에는 gcloud 로그인이 없어 서비스 계정 키가 필요하다(키 만들기는 성범 동의 후).
 
+## 4-1. 클라우드 예약 작업 (3단계, 2026-12-08)
+
+모델은 Opus 5.5(성범 선택). 저장소 `xxxbeom-glitch/learn-english`, 브랜치 `feat/english-voca-pwa`. 예약 작업은 커밋하지 않는다.
+
+| 이름 | KST | cron(UTC) | 하는 일 |
+|---|---|---|---|
+| 뉴스 만들기 | 월~토 05:00 | `0 20 * * 0-5` | check → collect → 대본 쓰기 → build |
+| 뉴스 푸시 | 월~토 06:00 | `0 21 * * 0-5` | `daily.py push` (올라갔을 때만) |
+| 월요일 다시 만들기 | 월 10:00 | `0 1 * * 1` | 05:00에 못 했을 때만(check가 todo) 만들기 |
+| 월요일 늦은 푸시 | 월 10:30 | `30 1 * * 1` | `daily.py push --late` (06:00 뒤에 올라간 날만) |
+
+클라우드 환경 `sidea-news` (성범이 claude.ai/code에서 만든다. 키 값은 Claude가 넣지 않는다):
+
+- 환경 변수: `GOOGLE_TTS_API_KEY`(`.env`와 같은 값), `CLOUDFLARE_API_TOKEN`(Cloudflare psblove88 계정, 권한 Workers R2 Storage Edit), `SIDEA_FCM_KEY`(`signing/sidea-news-push.oneline.txt` 내용 한 줄)
+- 허용 주소: `media.naver.com`, `n.news.naver.com`, `texttospeech.googleapis.com`, `oauth2.googleapis.com`, `fcm.googleapis.com`, `api.cloudflare.com`, `pub-54e325ce90af4f1bad3644fc22432096.r2.dev`, 그리고 기본 패키지 저장소(npm, pypi, apt)
+- 준비 스크립트: `apt-get install -y ffmpeg` (없을 때), `pip install google-auth requests`
+
+대본 형식(`news/data/<날짜>/script.md`, 공개 저장소에 없으므로 여기 적는다):
+
+```
+# 12월 8일 화요일 아침 경제 해설
+
+출처: 한국경제 2026년 12월 8일 자 지면 (네이버 뉴스 지면보기)
+고른 기사: A1 ..., A5 ... / ... / 짧은 소식: ...
+
+## 여는 말
+(오늘 다룰 다섯 이야기 목록. 읽지 않는 소제목)
+
+## 첫 번째 소식이에요. (말하듯 쓴 한 줄 요약)
+(3~4분 분량 해설)
+... 다섯 번째까지 ...
+
+## 이어서 짧게 듣는 소식 세 가지예요.
+(각 30초~1분)
+
+## 마무리
+(깊게 다룬 다섯 개를 한 줄씩 다시 정리)
+```
+
 ## 5. 진행 단계
 
 1. PC에서 시험 (2026-12-08 끝: 26분 판을 들어 보고 15~20분, Kore로 정함. 19분 26초 판 만듦)
